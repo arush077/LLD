@@ -37,7 +37,7 @@ class OnionTopping extends PizzaDecorator {
 
     @Override
     public int cost() {
-        return pizza.cost() + 30;
+        return pizza.cost() + 30; // Parent ka variable use ho raha hai
     }
 }
 
@@ -51,7 +51,7 @@ class TomatoTopping extends PizzaDecorator {
 
     @Override
     public int cost() {
-        return pizza.cost() + 20;
+        return pizza.cost() + 20; // Parent ka variable use ho raha hai
     }
 }
 
