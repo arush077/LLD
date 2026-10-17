@@ -1,26 +1,9 @@
 ## Remember
 
 ```
-interface Observable + concrete observable === notify() method
-interface Observer + concrete observer === update() method
-
-
-ALSO remember always a ConcreteObservable "has-a" interface Observer !!!
-
-
-┌────────────────────────────┐
-│         Observable         │
-│        <<interface>>       │
-├────────────────────────────┤
-│ + notifyObservers()        │
-└─────────────▲──────────────┘
-              │
-         implements
-              │
-              │
 ┌───────────────────────────--┐              ┌────────────────────────────┐
 │ (SomethingWhoseStateChanges)│              │          Observer          │
-│    <<ConcreteObservable>>   │              │        <<interface>>       │
+│    (Subject)                │              │        <<interface>>       │
 ├─────────────────────────────┤              ├────────────────────────────┤
 │ List<Observer> observerList │──── HAS-A ──►│       + update()           │
 │ + addObserver()             │              └─────────────▲──────────────┘
@@ -42,6 +25,7 @@ ALSO remember always a ConcreteObservable "has-a" interface Observer !!!
                         u1         u2         u3
 
 ```
+
 ```
 VVBIG CONFUSION : where does notfn service belong to?
 it depends 
@@ -66,14 +50,14 @@ YouTube     → YouTubeChannel (channel uploads video its state/status changes)
 
 # What changed?
 
-| Without Observer                                  | With Observer            |
-| ------------------------------------------------- | ------------------------ |
-| Hardcoded users in observable                     | Dynamic subscribers      |
-| Tight coupling                                    | Loose coupling           |
-| Edit channel for new user                         | Just subscribe user      |
-| Duplicate notification code                       | Centralized notification |
-| Hard to scale                                     | Easy to scale            |
 
+| Without Observer              | With Observer            |
+| ----------------------------- | ------------------------ |
+| Hardcoded users in observable | Dynamic subscribers      |
+| Tight coupling                | Loose coupling           |
+| Edit channel for new user     | Just subscribe user      |
+| Duplicate notification code   | Centralized notification |
+| Hard to scale                 | Easy to scale            |
 
 
 ##WITHOUT OBSERVER
@@ -221,15 +205,7 @@ Other observers: MobileWeatherApp, WeatherAlertService, Dashboard.
 1. 🏠 Smart Home
 
 ```
-┌────────────────────────────┐
-│         Observable         │
-│        <<interface>>       │
-├────────────────────────────┤
-│ + notifyObservers()        │
-└─────────────▲──────────────┘
-              │
-         implements
-              │
+
 ┌─────────────────────────────┐              ┌────────────────────────────┐
 │       MotionSensor          │              │          Observer          │
 │    <<ConcreteObservable>>   │              │        <<interface>>       │
@@ -252,15 +228,7 @@ Other observers: MobileApp, AlarmSystem, SmartLights.
 1. 🚗 Ride Sharing
 
 ```
-┌────────────────────────────┐
-│         Observable         │
-│        <<interface>>       │
-├────────────────────────────┤
-│ + notifyObservers()        │
-└─────────────▲──────────────┘
-              │
-         implements
-              │
+
 ┌─────────────────────────────┐              ┌────────────────────────────┐
 │       RideService           │              │          Observer          │
 │    <<ConcreteObservable>>   │              │        <<interface>>       │
@@ -283,15 +251,7 @@ Other observers: DriverApp, NotificationService, PricingService.
 1. 🏦 Banking
 
 ```
-┌────────────────────────────┐
-│         Observable         │
-│        <<interface>>       │
-├────────────────────────────┤
-│ + notifyObservers()        │
-└─────────────▲──────────────┘
-              │
-         implements
-              │
+
 ┌─────────────────────────────┐              ┌────────────────────────────┐
 │    TransactionService       │              │          Observer          │
 │    <<ConcreteObservable>>   │              │        <<interface>>       │
