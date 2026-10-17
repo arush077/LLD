@@ -54,7 +54,6 @@ class UserBuilder {
 // ================= MAIN =================
 public class Main {
     public static void main(String[] args) {
-
         // Build object using CHAINING (dot dot dot karke, no need to remember how
         // parameters were adjusted)
         User u1 = new UserBuilder("Arush", 22).setJob("SWE").setLocation("Mumbai").build();

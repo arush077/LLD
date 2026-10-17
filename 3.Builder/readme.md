@@ -1,5 +1,19 @@
 ## Think of it like this
 
+### STEPS TO DO IT
+
+1. Make a separate builder class (so that Original Class me multiple constructor combinations naa banana pade)
+2. Paste all the attributes into the builder class
+3. Generate setters for all the attribues
+4. Setters will have void return type by default, change it to builder type and also do "return this" at the of each setter
+5. Have a build function which does "return new OGClass(this)" and also have the return type as the OGClass object
+6. HOW TO USE = Make builder object then obj.setAge(20).setHeight(10)..........build();
+7. So if you ever were to add a new attribute in the OGClass then, 
+  1.  OGClass : Add it in the constructor of 
+  2.  BuilderClass :  Add this attribute at the top + create a setter for this attribute 
+
+The "return this" inside of the setter  : refers to returning the current object 
+
 ### Remember
 
 Product + ProductBuilder 
@@ -65,6 +79,8 @@ User u = UserBuilder("Arush", 22)
 ### Without Builder
 
 The **user of the class** must remember the order of all parameters and too much reliance of constructor for obj creation.
+
+Also MAINLY : You will need a lot of constructor combination !!!
 
 ```
 User u = new User("Arush", "NotSet", "NotSet", "NotSet", "NotSet", "Mumbai");
