@@ -1,6 +1,6 @@
 
 //-------------------------------------------------Product and its concrete impl (for setting the base)--------------------------------------//
-// Product Interface
+// Base Interface
 interface Pizza {
     public int cost();
 }
@@ -17,13 +17,13 @@ class PlainPizza implements Pizza {
 // Decorator and its concrete implementations
 // -------------------------------------------------
 
-// Decorator
+// Decorator (has-a + is-a both the interface of the base class)
 abstract class PizzaDecorator implements Pizza {
 
-    protected Pizza pizza;
+    protected Pizza BasePizza;
 
     public PizzaDecorator(Pizza pizza) {
-        this.pizza = pizza;
+        this.BasePizza = pizza;
     }
 }
 
@@ -37,7 +37,7 @@ class OnionTopping extends PizzaDecorator {
 
     @Override
     public int cost() {
-        return pizza.cost() + 30; // Parent ka variable use ho raha hai
+        return BasePizza.cost() + 30; // Parent ka variable use ho raha hai
     }
 }
 
@@ -51,7 +51,7 @@ class TomatoTopping extends PizzaDecorator {
 
     @Override
     public int cost() {
-        return pizza.cost() + 20; // Parent ka variable use ho raha hai
+        return BasePizza.cost() + 20; // Parent ka variable use ho raha hai
     }
 }
 

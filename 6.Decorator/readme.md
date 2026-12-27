@@ -1,22 +1,18 @@
 # Decorator Pattern (Pizza Example)
 
 ```
+                                     
+                         Pizza    <-----has-a----      PizzaDecorator
+                   <<interface>>  <-----is-a-----    <<abstractclass>>                                                      
+                            |                              ▲
+                            |                              │
+                       implements                        extends
+                            |                         ┌────┴────┐
+                            |                         │         │
+                       PlainPizza                     ▼         ▼
+                                                  Onion       Tomato
+              
 
-                         Pizza
-                      <<interface>>
-                      /           \
-                 implements     implements + "has-a" Pizza
-                    /               \
-                   ▼                 ▼
-            PlainPizza       PizzaDecorator
-                          <<abstract class>>
-                                 ▲
-                                 │
-                              extends
-                            ┌────┴────┐
-                            │         │
-                            ▼         ▼
-                       Onion       Tomato
 
 ```
 
